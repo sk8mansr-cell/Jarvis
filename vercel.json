@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/*.js": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/perplexity",
+      "dest": "/api/perplexity.js"
+    },
+    {
+      "src": "/api/chatgpt-web",
+      "dest": "/api/chatgpt-web.js"
+    }
+  ]
+}

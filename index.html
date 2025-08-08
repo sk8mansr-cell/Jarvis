@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JARVIS Híbrido – Perplexity + Local + Imagens</title>
+  <meta name="theme-color" content="#0d0d0d"/>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo">J<span>Λ</span>RVIS</div>
+      <small class="tag">Híbrido – Perplexity • Local • Imagens</small>
+    </div>
+    <div class="hdr-actions">
+      <button id="themeToggle" title="Tema">🌙</button>
+      <button id="btnInstall" class="ghost" title="Instalar PWA">⤓</button>
+      <button id="btnSettings" class="ghost" title="Configurações">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="engine-bar">
+    <button class="engine active" data-engine="perplexity">🔍 Perplexity</button>
+    <button class="engine" data-engine="webllm">🧠 Local</button>
+    <button class="engine" data-engine="handoff">↗️ ChatGPT</button>
+    <button class="engine" data-engine="image">🖼️ Imagem</button>
+  </nav>
+
+  <main>
+    <section id="chatPane" class="pane">
+      <div class="tip">Perplexity (busca+fontes), Local (WebGPU), ChatGPT (abre site para colar o prompt).</div>
+      <div id="messages" class="messages"></div>
+      <div class="composer">
+        <input id="userInput" type="text" placeholder="Digite sua mensagem..." autocomplete="off">
+        <button id="sendBtn">Enviar</button>
+        <button id="handoffBtn" class="ghost" title="Abrir ChatGPT">↗️</button>
+      </div>
+    </section>
+
+    <section id="imagePane" class="pane hidden">
+      <h2>Gerar Imagem (Stable Diffusion Turbo – WebGPU)</h2>
+      <div class="tip">Sem API. Carrega modelos no primeiro uso. Se WebGPU não estiver disponível, veja o README.</div>
+      <form id="imageForm" class="image-form">
+        <textarea id="imagePrompt" rows="3" placeholder="Descreva a imagem desejada..."></textarea>
+        <div class="row">
+          <select id="imageSize">
+            <option value="1024x1024">1024x1024</option>
+            <option value="768x768">768x768</option>
+            <option value="512x512">512x512</option>
+          </select>
+          <button type="submit" id="imgBtn">Gerar</button>
+        </div>
+      </form>
+      <div id="imageResult" class="image-result"></div>
+    </section>
+
+    <section id="historyPane" class="pane">
+      <h2>Histórico</h2>
+      <div class="row">
+        <button id="exportHistory">Exportar</button>
+        <button id="clearHistory" class="danger">Limpar</button>
+      </div>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h3>Configurações</h3>
+      <fieldset>
+        <legend>Perplexity (via Backend)</legend>
+        <label>Modelo <input id="pxyModel" type="text" value="sonar" /></label>
+        <p class="hint">A chave fica no backend (Vercel). Não é necessário informar aqui.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Local (WebLLM)</legend>
+        <label>Modelo local <input id="webllmModel" type="text" value="Llama-3.1-8B-Instruct-q4f32_1" /></label>
+      </fieldset>
+      <div class="row end">
+        <button id="saveSettings">Salvar</button>
+        <button id="closeSettings" class="ghost">Fechar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
